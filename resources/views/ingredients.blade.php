@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StockPilot - Ingredients & Supplies</title>
     <!-- Bootstrap 5 CSS -->
@@ -113,7 +114,7 @@
     <main class="main-content">
         <!-- Top Navbar -->
         <header class="d-flex justify-content-between align-items-center mb-4">
-            <div class="top-nav">
+<div class="top-nav">
                 Workspace / <span class="text-dark fw-medium">Ingredients & Supplies</span>
             </div>
             <div class="d-flex align-items-center gap-3">

@@ -2,7 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StockPilot - Request Details</title>
 
@@ -100,8 +101,7 @@
 
         <!-- TOP NAVBAR -->
         <header class="top-navbar d-flex justify-content-between align-items-center">
-
-            <div class="small text-secondary">
+<div class="small text-secondary">
                 Workspace /
                 <a href="{{ route('purchase-request') }}"
                    class="text-decoration-none text-secondary">
