@@ -10,30 +10,38 @@ use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
-    public function index(Request $request)
-    {
-        $query = User::query();
+    
+public function index(Request $request)
+{
+    // Exclude Admin accounts from User Management
+    $query = User::whereRaw('LOWER(role) != ?', ['admin']);
 
-        if ($request->filled('search')) {
-            $search = $request->search;
+    // Search users by name or email
+    if ($request->filled('search')) {
+        $search = $request->search;
 
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
-            });
-        }
-
-        $users = $query->orderBy('created_at', 'desc')
-            ->paginate(10)
-            ->withQueryString();
-
-        $pendingCount = User::where('status', 'pending')->count();
-
-        return view('users.index', compact(
-            'users',
-            'pendingCount'
-        ));
+        $query->where(function ($q) use ($search) {
+            $q->where('name', 'like', "%{$search}%")
+              ->orWhere('email', 'like', "%{$search}%");
+        });
     }
+
+    // Retrieve users with pagination
+    $users = $query->orderBy('created_at', 'desc')
+        ->paginate(10)
+        ->withQueryString();
+
+    // Count pending Staff accounts only
+    $pendingCount = User::whereRaw('LOWER(role) = ?', ['staff'])
+        ->where('status', 'pending')
+        ->count();
+
+    return view('users.index', compact(
+        'users',
+        'pendingCount'
+    ));
+}
+
 
     public function store(Request $request)
     {
