@@ -152,7 +152,6 @@
                             <th>DESCRIPTION</th>
                             <th>INGREDIENTS</th>
                             <th>UPDATED</th>
-                            <th>OWNER</th>
                             <th>STATUS</th>
                         </tr>
                     </thead>
@@ -163,7 +162,6 @@
                                 <td class="text-secondary">{{ $cat->description ?? 'N/A' }}</td>
                                 <td>{{ \App\Models\Ingredient::where('category', $cat->name)->count() }} items</td>
                                 <td>{{ $cat->updated_at->format('M d, Y') }}</td>
-                                <td>{{ $cat->owner }}</td>
                                 <td><span class="text-success fw-medium">{{ $cat->status }}</span></td>
                             </tr>
                         @empty

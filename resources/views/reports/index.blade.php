@@ -586,7 +586,7 @@
                     body: [
                         ['Stock-In Value', 'PHP ' + reportSummaryData.stockInValue, `${reportSummaryData.stockInQuantity} units received (${period})`],
                         ['Stock-Out Value', 'PHP ' + reportSummaryData.stockOutValue, `${reportSummaryData.stockOutQuantity} units issued (${period})`],
-                        ['Pending Purchase Requests', String(reportSummaryData.purchaseRequestsCount), 'Awaiting manager review'],
+                        ['Pending Purchase Requests', String(reportSummaryData.purchaseRequestsCount), 'Awaiting Admin review'],
                         ['Waste / Expired Losses', 'PHP ' + reportSummaryData.wasteExpiredValue, 'Expired ingredient valuation']
                     ],
                     theme: 'grid',

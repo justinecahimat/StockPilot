@@ -1,0 +1,36 @@
+STOCKPILOT — PROFESSIONAL UI REFRESH
+
+Design direction
+- Charcoal / deep-violet navigation with a soft neutral application canvas.
+- Consistent violet primary actions and restrained status colors.
+- White, rounded content surfaces with subtle borders and shadows.
+- Refined typography, spacing, tables, form controls, badges, dropdowns, and modals.
+- Responsive application shell and page spacing.
+- Split-screen login and registration experiences with branded product messaging.
+
+Updated areas
+- Dashboard
+- Ingredients & Supplies
+- Stock-In / Stock-Out
+- Suppliers
+- Categories
+- Purchase Requests
+- Low-Stock Alerts
+- Inventory History
+- Reports
+- User Management
+- Login and Registration
+
+Implementation
+- Shared stylesheet: public/css/stockpilot-pro.css
+- Existing Blade routes, form actions, input names, CSRF directives, data bindings,
+  and backend logic were intentionally retained.
+- No database migrations or controller changes were made for this visual refresh.
+
+Installation
+1. Back up your current StockPilot folder.
+2. Copy the contents of the StockPilot folder in this ZIP into your existing
+   C:\xampp\htdocs\StockPilot folder and allow file replacement.
+3. Keep your existing .env file. It is intentionally not included in this ZIP.
+4. Run: php artisan optimize:clear
+5. Hard-refresh the browser with Ctrl + F5.

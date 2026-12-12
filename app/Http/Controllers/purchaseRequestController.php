@@ -102,8 +102,8 @@ class PurchaseRequestController extends Controller
     // Approve a purchase request
     public function approve(Request $request, $id)
     {
-        // Only admins can approve purchase requests
-        if ($request->user()->role !== 'Admin') {
+        // Only Admin can approve purchase requests.
+        if (strtolower($request->user()->role) !== 'admin') {
             abort(403);
         }
 
@@ -131,8 +131,8 @@ class PurchaseRequestController extends Controller
 
     public function reject(Request $request, $id)
     {
-        // Only Admin can reject purchase requests
-        if ($request->user()->role !== 'Admin') {
+        // Only Admin can reject purchase requests.
+        if (strtolower($request->user()->role) !== 'admin') {
             abort(403, 'Unauthorized action.');
         }
 

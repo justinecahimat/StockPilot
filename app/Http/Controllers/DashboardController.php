@@ -8,12 +8,22 @@ use Illuminate\Support\Facades\Schema;
 use App\Models\Ingredient;
 use App\Models\PurchaseRequest;
 use App\Models\InventoryActivity;
+use App\Models\Category;
+use App\Models\Supplier;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+        $categoryOptions = Category::where('status', 'Active')
+            ->orderBy('name')
+            ->pluck('name');
+
+        $supplierOptions = Supplier::where('status', 'Active')
+            ->orderBy('name')
+            ->pluck('name');
+
         $totalIngredients = Ingredient::count();
 
         $lowStockItems = Ingredient::whereColumn('quantity', '<=', 'min_quantity')->get();
@@ -76,7 +86,9 @@ class DashboardController extends Controller
             'pendingRequestsCount',
             'expiringSoonCount',
             'recentActivities',
-            'overviewData'
+            'overviewData',
+            'categoryOptions',
+            'supplierOptions'
         ));
     }
 

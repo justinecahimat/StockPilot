@@ -9,3 +9,61 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* ========================================
+   STOCKPILOT - CUSTOM PAGINATION
+======================================== */
+
+.pagination {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination .page-item {
+    margin: 0;
+}
+
+.pagination .page-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 9px !important;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background: #F0EDFF;
+    border-color: #D8D0FF;
+    color: #6D5CE7;
+}
+
+.pagination .page-item.active .page-link {
+    background: #6D5CE7;
+    border-color: #6D5CE7;
+    color: #FFFFFF;
+}
+
+.pagination .page-item.disabled .page-link {
+    background: #F8FAFC;
+    color: #B0B7C3;
+    cursor: not-allowed;
+}
+
+.pagination .page-link:focus {
+    box-shadow: 0 0 0 3px rgba(109, 92, 231, 0.12);
+}
