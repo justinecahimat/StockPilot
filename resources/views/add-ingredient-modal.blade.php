@@ -21,13 +21,10 @@
                     <div class="mb-2">
                         <label class="form-label fw-medium text-dark mb-1">Category *</label>
                         <select name="category" class="form-select bg-light border-0 text-secondary" required>
-                            <option value="" disabled selected></option>
-                            <option value="Meat & poultry">Meat & poultry</option>
-                            <option value="Oils & condiments">Oils & condiments</option>
-                            <option value="Dairy">Dairy</option>
-                            <option value="Canned goods">Canned goods</option>
-                            <option value="Produce">Produce</option>
-                            <option value="Dry goods">Dry goods</option>
+                            <option value="" disabled selected>Select a category</option>
+                            @foreach($categoryOptions as $category)
+                                <option value="{{ $category }}">{{ $category }}</option>
+                            @endforeach
                         </select>
                     </div>
 
@@ -95,12 +92,10 @@
                     <div class="mb-2">
                         <label class="form-label fw-medium text-dark mb-1">Supplier</label>
                         <select name="supplier" class="form-select bg-light border-0 text-secondary">
-                            <option value="" selected></option>
-                            <option value="FreshFarm Co.">FreshFarm Co.</option>
-                            <option value="Golden Pantry">Golden Pantry</option>
-                            <option value="Dairy Direct">Dairy Direct</option>
-                            <option value="Roma Foods">Roma Foods</option>
-                            <option value="Green Basket">Green Basket</option>
+                            <option value="">Select a supplier</option>
+                            @foreach($supplierOptions as $supplier)
+                                <option value="{{ $supplier }}">{{ $supplier }}</option>
+                            @endforeach
                         </select>
                     </div>
 

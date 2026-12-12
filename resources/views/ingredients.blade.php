@@ -119,11 +119,7 @@
             <div class="d-flex align-items-center gap-3">
                 @include('global-search')
                 <div class="d-flex align-items-center gap-2">
-                    <div class="bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 0.85rem;">
-                        AD
-                    </div>
                     <div class="lh-1">
-                        <div class="fw-bold" style="font-size: 0.85rem;">Admin</div>
                         <small class="text-secondary" style="font-size: 0.75rem;"><div class="d-flex align-items-center gap-2">
     <div class="bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center fw-bold"
          style="width: 36px; height: 36px; font-size: 0.85rem;">
@@ -192,50 +188,85 @@
         </div>
 
         <!-- Filter Bar Card -->
-        <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
-            <form action="{{ route('ingredients.index') }}" method="GET" class="row g-3 align-items-center">
-                <div class="col-md-5">
-                    <div class="position-relative">
-                        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
-                        <input type="text" name="search" value="{{ request('search') }}" class="form-control ps-5 bg-light border-0" placeholder="Search by name or keyword">
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <select name="category" class="form-select bg-light border-0 text-secondary">
-                        <option value="">All categories</option>
-                        @foreach($categories as $cat)
-                            @if($cat)
-                                <option value="{{ $cat }}" {{ request('category') == $cat ? 'selected' : '' }}>{{ $cat }}</option>
-                            @endif
-                        @endforeach
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <select class="form-select bg-light border-0 text-secondary">
-                        <option>All status</option>
-                        <option>In Stock</option>
-                        <option>Low Stock</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-green w-100 shadow-sm">Apply filters</button>
-                </div>
-            </form>
+
+<!-- Filter Bar Card -->
+<div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+    <form action="{{ route('ingredients.index') }}" method="GET"
+          class="row g-3 align-items-center">
+
+        <!-- Search -->
+        <div class="col-md-5">
+            <div class="position-relative">
+                <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ request('search') }}"
+                    class="form-control ps-5 bg-light border-0"
+                    placeholder="Search by name or keyword"
+                >
+            </div>
         </div>
+
+        <!-- Category Filter -->
+        <div class="col-md-3">
+            <select name="category"
+                    class="form-select bg-light border-0 text-secondary">
+
+                <option value="">All categories</option>
+
+                @foreach($categories as $cat)
+                    @if($cat)
+                        <option value="{{ $cat }}"
+                            {{ request('category') == $cat ? 'selected' : '' }}>
+                            {{ $cat }}
+                        </option>
+                    @endif
+                @endforeach
+            </select>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="col-md-2">
+            <select name="status"
+                    class="form-select bg-light border-0 text-secondary">
+
+                <option value="">All status</option>
+
+                <option value="in_stock"
+                    {{ request('status') == 'in_stock' ? 'selected' : '' }}>
+                    In Stock
+                </option>
+
+                <option value="low_stock"
+                    {{ request('status') == 'low_stock' ? 'selected' : '' }}>
+                    Low Stock
+                </option>
+            </select>
+        </div>
+
+        <!-- Actions -->
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-green shadow-sm flex-grow-1">
+                Apply
+            </button>
+
+            <a href="{{ route('ingredients.index') }}"
+               class="btn btn-outline-secondary shadow-sm"
+               title="Reset filters">
+                <i class="bi bi-arrow-counterclockwise"></i>
+            </a>
+        </div>
+
+    </form>
+</div>
+
 
         <!-- Data Table Card -->
         <div class="card border-0 shadow-sm rounded-4 p-4">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                 <h5 class="fw-bold text-dark mb-0">Ingredient Inventory</h5>
-                <div class="ingredient-search-box">
-                    <i class="bi bi-search"></i>
-                    <input
-                        type="text"
-                        id="ingredientSearch"
-                        placeholder="Filter visible rows..."
-                        autocomplete="off"
-                    >
-                </div>
             </div>
 
             <div class="table-responsive">
@@ -294,6 +325,7 @@
 </div>
 
 @include('add-ingredient-modal')
+@include('ingredient-details-modal')
 
 <!-- Bootstrap 5 JS Bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -478,5 +510,31 @@
         });
     });
 </script>
+
+@if(isset($selectedIngredient))
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ingredient = @json($selectedIngredient);
+        const status = Number(ingredient.quantity) <= Number(ingredient.min_quantity)
+            ? 'Low Stock'
+            : 'In Stock';
+
+        document.getElementById('modalIngredientName').textContent = ingredient.name;
+        document.getElementById('modalIngredientCategory').textContent = ingredient.category || 'No category';
+        document.getElementById('modalIngredientQuantity').textContent = `${ingredient.quantity} ${ingredient.unit || ''}`.trim();
+        document.getElementById('modalIngredientMinimum').textContent = `${ingredient.min_quantity} ${ingredient.unit || ''}`.trim();
+        document.getElementById('modalIngredientUnitCost').textContent = '₱ ' + Number(ingredient.unit_cost || 0).toFixed(2);
+        document.getElementById('modalIngredientSupplier').textContent = ingredient.supplier || 'N/A';
+        document.getElementById('modalIngredientExpiration').textContent = ingredient.expiration_date || 'N/A';
+        document.getElementById('modalIngredientNotes').textContent = ingredient.notes || 'No additional notes.';
+        document.getElementById('modalIngredientStatus').textContent = status;
+
+        const modalElement = document.getElementById('ingredientDetailsModal');
+        if (modalElement && window.bootstrap) {
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        }
+    });
+</script>
+@endif
 </body>
 </html>

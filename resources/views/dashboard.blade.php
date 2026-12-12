@@ -531,7 +531,9 @@
         <div class="card border-0 shadow-sm rounded-4 p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fw-bold text-dark mb-0">Recent inventory activity</h5>
-                <a href="{{ route('inventory.history') }}" class="text-success text-decoration-none fw-medium" style="font-size: 0.875rem;">View history &rarr;</a>
+                @if(in_array(strtolower(auth()->user()->role), ['admin', 'staff'], true))
+                    <a href="{{ route('inventory.history') }}" class="text-success text-decoration-none fw-medium" style="font-size: 0.875rem;">View history &rarr;</a>
+                @endif
             </div>
 
             <div class="table-responsive">
