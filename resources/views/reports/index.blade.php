@@ -482,7 +482,7 @@
                     transaction_type: txType
                 });
 
-                const response = await fetch(`{{ route('reports.generate') }}?${params.toString()}`, {
+                const response = await fetch(`/reports/generate?${params.toString()}`, {
                     headers: {
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest'
