@@ -69,12 +69,12 @@ class IngredientController extends Controller
         // Get active categories for the Add Ingredient dropdown
         $categoryOptions = Category::where('status', 'Active')
             ->orderBy('name')
-            ->get();
+            ->pluck('name');
 
         // Get active suppliers for the Add Ingredient dropdown
         $supplierOptions = Supplier::where('status', 'Active')
             ->orderBy('name')
-            ->get();
+            ->pluck('name');
         return view('ingredients', compact(
             'ingredients',
             'categories',
@@ -124,8 +124,8 @@ class IngredientController extends Controller
         return view('ingredients', [
             'ingredients' => Ingredient::whereKey($ingredient->id)->paginate(10),
             'categories' => Ingredient::whereNotNull('category')->distinct()->orderBy('category')->pluck('category'),
-            'categoryOptions' => Category::where('status', 'Active')->orderBy('name')->get(),
-            'supplierOptions' => Supplier::where('status', 'Active')->orderBy('name')->get(),
+            'categoryOptions' => Category::where('status', 'Active')->orderBy('name')->pluck('name'),
+            'supplierOptions' => Supplier::where('status', 'Active')->orderBy('name')->pluck('name'),
             'selectedIngredient' => $ingredient,
         ]);
     }
